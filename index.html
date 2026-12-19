@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeslaWestParts — запчастини Tesla оптом і в роздріб, Ковель</title>
+<meta name="description" content="Оригінальні запчастини Tesla: бампери, фари, радіатори, двері. Оптом і в роздріб. Ковель, доставка по Україні.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f5f7;color:#16181d;line-height:1.5}
+header{background:#111;color:#fff;padding:14px 20px;position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logo{font-size:20px;font-weight:bold}
+.logo span{color:#e31937}
+.contacts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:15px}
+.btn-call{background:#e31937;color:#fff}
+.btn-tg{background:#229ed9;color:#fff}
+.hero{background:linear-gradient(135deg,#111,#2b2f38);color:#fff;text-align:center;padding:50px 20px}
+.hero h1{font-size:30px;margin-bottom:10px}
+.hero p{max-width:620px;margin:0 auto 20px;color:#ccd}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:18px 12px;background:#fff;border-bottom:1px solid #e3e5e8}
+nav button{border:1px solid #d0d3d9;background:#fff;padding:8px 16px;border-radius:20px;cursor:pointer;font-size:14px}
+nav button.active{background:#e31937;color:#fff;border-color:#e31937}
+main{max-width:1100px;margin:0 auto;padding:24px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.photo{height:170px;background:#e9ebef;display:flex;align-items:center;justify-content:center;color:#8a8f99;font-size:14px}
+.photo img{width:100%;height:100%;object-fit:cover}
+.info{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.name{font-size:15px;font-weight:bold}
+.model{font-size:12px;color:#777}
+.price{font-size:18px;color:#e31937;font-weight:bold;margin-top:auto}
+.card .btn{text-align:center;padding:9px;font-size:14px}
+footer{background:#111;color:#bbb;text-align:center;padding:26px 14px;margin-top:30px;font-size:14px}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Tesla<span>West</span>Parts</div>
+  <div class="contacts">
+    <a class="btn btn-call" href="tel:+380XXXXXXXXX">Подзвонити</a>
+    <a class="btn btn-tg" href="https://t.me/ВАШ_ТЕЛЕГРАМ">Написати в Telegram</a>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Запчастини Tesla оптом і в роздріб</h1>
+  <p>Оригінальні бампери, фари, радіатори, двері та інше. Ковель, відправка по всій Україні. Працюємо на OLX з 2017 року.</p>
+  <a class="btn btn-call" href="tel:+380XXXXXXXXX">Дізнатися наявність</a>
+</section>
+
+<nav id="filters"></nav>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <p><b>TeslaWestParts</b>, м. Ковель</p>
+  <p>Тел.: <a style="color:#fff" href="tel:+380XXXXXXXXX">+380 XX XXX XX XX</a></p>
+  <p style="margin-top:8px">Ціни орієнтовні, наявність уточнюйте за телефоном.</p>
+</footer>
+
+<script>
+const products = [
+  {name:"Бампер передній Model Y Juniper 2025+, оригінал", cat:"Model Y", price:"34 059 грн", photo:""},
+  {name:"Бампер задній Model Y Juniper 2025+, оригінал", cat:"Model Y", price:"27 247 грн", photo:""},
+  {name:"Бампер Model Y 2023, оригінал, розбірка", cat:"Model Y", price:"8 174 грн", photo:""},
+  {name:"Бампер задній Model Y 2023+, оригінал", cat:"Model Y", price:"9 082 грн", photo:""},
+  {name:"Радіатор, касета, дифузор Model 3 / Y, новий", cat:"Model Y", price:"13 169 грн", photo:""},
+  {name:"Важіль підвіски Model 3 / Y, оригінал", cat:"Model Y", price:"4 541 грн", photo:""},
+  {name:"Бампер передній Model 3 2024 Highland, в зборі", cat:"Model 3", price:"13 623 грн", photo:""},
+  {name:"Бампер задній Model 3 2024, оригінал", cat:"Model 3", price:"11 353 грн", photo:""},
+  {name:"Камера в крило Model 3 2018-2021, нова", cat:"Model 3", price:"3 179 грн", photo:""},
+  {name:"Заднє крило Model 3 2018-2023, оригінал", cat:"Model 3", price:"20 435 грн", photo:""},
+  {name:"Зимові шини 235/40 R19 Pirelli, нові", cat:"Model 3", price:"4 541 грн", photo:""},
+  {name:"Бампер Model S Plaid 2021+, оригінал", cat:"Model S", price:"29 517 грн", photo:""},
+  {name:"Бампер передній Model S Plaid, оригінал", cat:"Model S", price:"29 517 грн", photo:""},
+  {name:"Бампер Model X Plaid 2021+, оригінал", cat:"Model X", price:"20 435 грн", photo:""},
+  {name:"Панель радіаторів Model X Plaid 2021+", cat:"Model X", price:"36 329 грн", photo:""},
+  {name:"Кришка багажника Cybertruck, в зборі", cat:"Cybertruck", price:"136 234 грн", photo:""},
+  {name:"Двері Cybertruck, в зборі", cat:"Cybertruck", price:"113 528 грн", photo:""},
+  {name:"Фари Nissan Rogue T33, оригінал", cat:"Інші марки", price:"5 903 грн", photo:""},
+  {name:"Фари Honda Accord Hybrid 2017-2019, LED", cat:"Інші марки", price:"6 812 грн", photo:""},
+  {name:"Фари Toyota Highlander, оригінал", cat:"Інші марки", price:"5 449 грн", photo:""},
+  {name:"Фара Kia Forte 2022+, передня", cat:"Інші марки", price:"10 445 грн", photo:""},
+  {name:"Фара Jeep Grand Cherokee, оригінал USA", cat:"Інші марки", price:"9 082 грн", photo:""},
+  {name:"Фари Hyundai Sonata 2015-2022, full LED", cat:"Інші марки", price:"5 449 грн", photo:""}
+];
+
+const cats = ["Усі", "Model 3", "Model Y", "Model S", "Model X", "Cybertruck", "Інші марки"];
+const filters = document.getElementById("filters");
+const grid = document.getElementById("grid");
+
+function show(cat){
+  grid.innerHTML = "";
+  products.filter(p => cat === "Усі" || p.cat === cat).forEach(p => {
+    const img = p.photo ? '<img src="' + p.photo + '" alt="' + p.name + '">' : "Фото скоро буде";
+    grid.innerHTML += '<div class="card"><div class="photo">' + img + '</div><div class="info"><div class="model">' + p.cat + '</div><div class="name">' + p.name + '</div><div class="price">' + p.price + '</div><a class="btn btn-call" href="tel:+380XXXXXXXXX">Подзвонити</a></div></div>';
+  });
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.textContent === cat));
+}
+
+cats.forEach(c => {
+  const b = document.createElement("button");
+  b.textContent = c;
+  b.onclick = () => show(c);
+  filters.appendChild(b);
+});
+show("Усі");
+</script>
+</body>
+</html>
